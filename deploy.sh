@@ -50,29 +50,47 @@ fi
 
 echo -e "${GREEN}✓${NC} Git found\n"
 
-# Navigate to script directory (persona-quiz folder)
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR" || exit 1
+# Navigate to script directory (persona-quiz folder) or current working directory
+if [ -f "${BASH_SOURCE[0]}" ]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    cd "$SCRIPT_DIR" || exit 1
+else
+    # Script is being piped via curl, use current working directory
+    SCRIPT_DIR="$(pwd)"
+fi
 
-# Check if we're in a git repository
-if [ -d ".git" ]; then
+# Check if we're in a git repository with index.html
+if [ -d ".git" ] && [ -f "index.html" ]; then
     echo -e "${BLUE}Git repository detected.${NC}"
-    read -p "Do you want to pull latest changes? (y/n): " -n 1 -r
-    echo
-    if [[ $REPLY =~ ^[Yy]$ ]]; then
+    # Check if running interactively (not piped)
+    if [ -t 0 ]; then
+        read -p "Do you want to pull latest changes? (y/n): " -n 1 -r
+        echo
+        if [[ $REPLY =~ ^[Yy]$ ]]; then
+            echo -e "${BLUE}Pulling latest changes from GitHub...${NC}"
+            git pull || echo -e "${YELLOW}Warning: Could not pull changes. Continuing with existing files...${NC}"
+        else
+            echo -e "${BLUE}Using current files...${NC}"
+        fi
+    else
+        # Non-interactive mode (piped via curl), try to pull silently
         echo -e "${BLUE}Pulling latest changes from GitHub...${NC}"
         git pull || echo -e "${YELLOW}Warning: Could not pull changes. Continuing with existing files...${NC}"
-    else
-        echo -e "${BLUE}Using current files...${NC}"
     fi
 elif [ ! -f "index.html" ]; then
-    # If not a git repo and no index.html, try cloning
-    echo -e "${YELLOW}Not a git repository and index.html not found.${NC}"
-    PARENT_DIR="$(dirname "$SCRIPT_DIR")"
-    cd "$PARENT_DIR" || exit 1
+    # If not a git repo and no index.html, clone the repository
+    echo -e "${YELLOW}Repository not found. Cloning from GitHub...${NC}"
+    WORK_DIR="$SCRIPT_DIR"
+    
+    # If script is in a temporary location (e.g., piped via curl), use current directory
+    if [[ "$SCRIPT_DIR" == *"/tmp"* ]] || [ ! -d ".git" ]; then
+        WORK_DIR="$(pwd)"
+    fi
+    
+    cd "$WORK_DIR" || exit 1
     
     if [ -d "persona-quiz" ]; then
-        echo -e "${YELLOW}persona-quiz directory already exists in parent folder.${NC}"
+        echo -e "${YELLOW}persona-quiz directory already exists.${NC}"
         cd "persona-quiz" || exit 1
     else
         echo -e "${BLUE}Cloning repository from GitHub...${NC}"
