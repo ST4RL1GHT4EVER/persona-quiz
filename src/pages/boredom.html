@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boredom Buster - Find Something Fun to Do!</title>
+    <link rel="stylesheet" href="../css/boredom.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <section id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <h1>Boredom Buster</h1>
+                <p class="subtitle">Find the perfect activity when you're bored!</p>
+                <p class="description">Answer a few quick questions and we'll suggest fun activities just for you.</p>
+                <button id="start-btn" class="btn btn-primary">Get Started</button>
+            </div>
+        </section>
+
+        <!-- Questions Screen -->
+        <section id="questions-screen" class="screen">
+            <div class="questions-content">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="question-number" id="question-number">Question 1 of 2</div>
+                <h2 class="question-text" id="question-text"></h2>
+                <div class="options-container" id="options-container"></div>
+                <div class="questions-navigation">
+                    <button id="back-btn" class="btn btn-secondary" style="display: none;">← Back</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="screen">
+            <div class="results-content">
+                <h1>Here are some ideas for you!</h1>
+                <div class="activities-list" id="activities-list"></div>
+                <button id="restart-btn" class="btn btn-primary">Try Again</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="../js/boredom.js"></script>
+</body>
+</html>
+

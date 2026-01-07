@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persona Quiz - Discover Your Personality</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <section id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <h1>Persona Quiz</h1>
+                <p class="subtitle">Discover your unique personality through fun questions!</p>
+                <p class="description">Answer 20 thoughtful questions about your preferences and we'll reveal your persona.</p>
+                <div class="name-input-container">
+                    <input type="text" id="name-input" class="name-input" placeholder="Enter your name" required>
+                    <span id="name-error" class="error-message"></span>
+                </div>
+                <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+                <div style="margin-top: 20px;">
+                    <a href="admin.html" style="color: #ff9a9e; text-decoration: none; font-size: 0.9rem;">View Quiz Data →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+            <div class="quiz-content">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="question-number" id="question-number">Question 1 of 10</div>
+                <h2 class="question-text" id="question-text"></h2>
+                <div class="answers-container" id="answers-container"></div>
+                <div class="quiz-navigation">
+                    <button id="back-btn" class="btn btn-secondary" style="display: none;">← Back</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="screen">
+            <div class="results-content">
+                <h1>Your Persona, <span id="user-name-display"></span>!</h1>
+                <div class="persona-card">
+                    <h2 id="persona-name"></h2>
+                    <p id="persona-description"></p>
+                </div>
+                <button id="restart-btn" class="btn btn-primary">Take Quiz Again</button>
+                <div style="margin-top: 20px;">
+                    <a href="admin.html" style="color: #ff9a9e; text-decoration: none; font-size: 0.9rem;">View All Quiz Data →</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
+

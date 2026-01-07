@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ball Drop Physics Game</title>
+    <link rel="stylesheet" href="src/css/ball-game.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Ball Drop Physics Game</h1>
+            <p class="instructions">Plot points on the graph to create a path for the balls to reach the bucket!</p>
+        </header>
+
+        <div class="game-area">
+            <div class="controls">
+                <div class="info-panel">
+                    <h3>Instructions:</h3>
+                    <ol>
+                        <li>Click on the graph to plot points</li>
+                        <li>Create a path from the tunnel to the bucket</li>
+                        <li>Click "Submit Path" to drop the balls</li>
+                        <li>Score points for each ball that lands in the bucket!</li>
+                    </ol>
+                </div>
+
+                <div class="points-list">
+                    <h3>Plotted Points:</h3>
+                    <div id="points-display"></div>
+                </div>
+
+                <div class="button-group">
+                    <button id="submit-btn" class="btn btn-primary">Submit Path</button>
+                    <button id="clear-btn" class="btn btn-secondary">Clear Points</button>
+                    <button id="restart-btn" class="btn btn-secondary" style="display: none;">Play Again</button>
+                </div>
+
+                <div class="score-panel">
+                    <h3>Score: <span id="score">0</span> / 3</h3>
+                    <div id="game-message"></div>
+                </div>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="game-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/js/ball-game.js"></script>
+</body>
+</html>
+
